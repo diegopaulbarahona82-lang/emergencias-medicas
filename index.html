@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergencias Médicas | Instituto Superior Universitario Stanford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg-soft:#0c1a2f;
+      --card:#0f2038;
+      --card-2:#122744;
+      --line:rgba(255,255,255,.08);
+      --text:#eaf2ff;
+      --muted:#aac0df;
+      --primary:#35a7ff;
+      --primary-2:#1e88e5;
+      --accent:#00d4ff;
+      --danger:#ff4d5a;
+      --success:#35d07f;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(53,167,255,.15), transparent 35%),
+        radial-gradient(circle at 80% 10%, rgba(0,212,255,.12), transparent 30%),
+        linear-gradient(180deg,#05101c 0%, #07111f 35%, #09172a 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max), calc(100% - 40px)); margin:auto}
+    .glass{
+      background:rgba(255,255,255,.04);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+    }
+
+    /* NAV */
+    nav{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:1000;
+      transition:.35s ease;
+      padding:16px 0;
+    }
+    nav.scrolled{
+      background:rgba(6,14,26,.78);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-wrap{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .brand-logo{
+      width:42px;height:42px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid;place-items:center;
+      color:white;font-size:20px;font-weight:900;
+      box-shadow:0 10px 30px rgba(53,167,255,.35);
+    }
+    .menu{
+      display:flex;
+      gap:26px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .menu a{
+      color:#dbe8fa;
+      font-size:.95rem;
+      opacity:.9;
+      transition:.25s ease;
+    }
+    .menu a:hover{opacity:1;color:#fff}
+    .nav-cta{
+      padding:12px 18px;border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;font-weight:700;
+      box-shadow:0 10px 24px rgba(30,136,229,.35);
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      padding:130px 0 80px;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(rgba(5,13,24,.70), rgba(5,13,24,.84)),
+        url('https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      opacity:.75;
+      z-index:-2;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(120deg, rgba(53,167,255,.18), transparent 40%),
+        linear-gradient(300deg, rgba(0,212,255,.10), transparent 35%);
+      z-index:-1;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:#d9e9ff;
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
+    .pulse-dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--danger);
+      box-shadow:0 0 0 0 rgba(255,77,90,.7);
+      animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(255,77,90,.7)}
+      70%{box-shadow:0 0 0 16px rgba(255,77,90,0)}
+      100%{box-shadow:0 0 0 0 rgba(255,77,90,0)}
+    }
+
+    .hero h1{
+      font-size:clamp(2.5rem,5vw,5.2rem);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      margin-bottom:20px;
+      font-weight:900;
+    }
+    .hero .lead{
+      font-size:1.15rem;
+      line-height:1.8;
+      color:var(--muted);
+      max-width:720px;
+      margin-bottom:28px;
+    }
+
+    .hero-actions{
+      display:flex; flex-wrap:wrap; gap:14px;
+      margin-bottom:28px;
+    }
+    .btn{
+      padding:16px 22px;
+      border-radius:16px;
+      font-weight:800;
+      font-size:.98rem;
+      transition:.28s ease;
+      display:inline-flex;align-items:center;gap:10px;
+      border:1px solid transparent;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      box-shadow:0 16px 32px rgba(30,136,229,.35);
+    }
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{
+      border-color:rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      color:#fff;
+    }
+    .btn-ghost:hover{
+      background:rgba(255,255,255,.08);
+      transform:translateY(-2px);
+    }
+
+    .hero-metrics{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:12px;
+    }
+    .metric{
+      padding:18px;border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+    }
+    .metric strong{
+      font-size:1.3rem;display:block;margin-bottom:6px;
+    }
+    .metric span{
+      color:var(--muted);font-size:.93rem;line-height:1.5;
+    }
+
+    .hero-card{
+      padding:22px;
+      border-radius:26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:linear-gradient(145deg, rgba(53,167,255,.55), rgba(0,212,255,.12), rgba(255,255,255,.04));
+      z-index:-1;
+      border-radius:26px;
+    }
+    .hero-card-inner{
+      border-radius:22px;
+      overflow:hidden;
+      background:#07131f;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .hero-image{
+      aspect-ratio:4/3;
+      background:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      position:relative;
+    }
+    .floating-badge{
+      position:absolute;
+      right:16px; bottom:16px;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(7,17,31,.82);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      max-width:240px;
+    }
+    .floating-badge b{display:block;margin-bottom:6px}
+    .floating-badge span{font-size:.9rem;color:#d6e5fb;line-height:1.5}
+
+    .hero-list{
+      padding:20px;
+      display:grid;
+      gap:12px;
+    }
+    .hero-list div{
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+      color:#d7e8ff;
+    }
+
+    /* SECTIONS */
+    section{padding:88px 0}
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      align-items:end;
+      margin-bottom:28px;
+      flex-wrap:wrap;
+    }
+    .section-head h2{
+      font-size:clamp(2rem,4vw,3.2rem);
+      line-height:1.05;
+      letter-spacing:-.03em;
+      margin-bottom:10px;
+    }
+    .section-head p{
+      color:var(--muted);
+      max-width:760px;
+      line-height:1.8;
+    }
+
+    .grid{
+      display:grid;
+      gap:22px;
+    }
+
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .cards-4{grid-template-columns:repeat(4,1fr)}
+    .cards-2{grid-template-columns:repeat(2,1fr)}
+
+    .card{
+      padding:26px;
+      border-radius:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:auto -30% -40% auto;
+      width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(circle, rgba(53,167,255,.18), transparent 65%);
+      pointer-events:none;
+    }
+    .card h3{
+      font-size:1.18rem;
+      margin-bottom:12px;
+    }
+    .card p, .card li{
+      color:var(--muted);
+      line-height:1.75;
+      font-size:.97rem;
+    }
+    .card ul{padding-left:18px}
+    .icon{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(53,167,255,.18), rgba(0,212,255,.10));
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:18px;
+      font-size:24px;
+    }
+
+    /* MARQUEE */
+    .ticker{
+      overflow:hidden;
+      border-top:1px solid rgba(255,255,255,.06);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,.03);
+    }
+    .ticker-track{
+      display:flex;
+      gap:50px;
+      white-space:nowrap;
+      padding:18px 0;
+      animation:marquee 25s linear infinite;
+      min-width:max-content;
+      font-weight:700;
+      color:#d9e8fc;
+    }
+    .ticker-track span{opacity:.9}
+    @keyframes marquee{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    /* TIMELINE */
+    .timeline{
+      position:relative;
+      display:grid;
+      gap:18px;
+    }
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:18px; top:8px; bottom:8px;
+      width:2px;
+      background:linear-gradient(var(--primary), transparent);
+    }
+    .step{
+      position:relative;
+      padding:18px 18px 18px 54px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+    }
+    .step::before{
+      content:"";
+      position:absolute;
+      left:10px; top:22px;
+      width:18px;height:18px;border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      box-shadow:0 0 0 6px rgba(53,167,255,.12);
+    }
+    .step h4{margin-bottom:8px;font-size:1.04rem}
+    .step p{color:var(--muted);line-height:1.7}
+
+    /* VIDEO */
+    .video-wrap{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .video-box{
+      overflow:hidden;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background:#081321;
+      box-shadow:var(--shadow);
+    }
+    .video-box iframe{
+      width:100%;
+      min-height:420px;
+      border:0;
+      display:block;
+    }
+    .video-side{
+      padding:26px;
+      border-radius:24px;
+    }
+    .video-side ul{
+      display:grid;
+      gap:12px;
+      padding-left:18px;
+      margin:18px 0 22px;
+    }
+    .video-side li{
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    /* SIMULATOR */
+    .sim-wrap{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .ambulance-panel{
+      padding:28px;
+      border-radius:24px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ambulance-scene{
+      min-height:390px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg,#0b1d35 0%, #102847 58%, #0d213b 100%);
+      position:relative;
+      overflow:hidden;
+    }
+    .city{
+      position:absolute;
+      left:0; right:0; bottom:110px; height:90px;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.12) 10%, transparent 10%) 0 100% / 80px 100% repeat-x,
+        linear-gradient(to top, #0a1627 0, #152741 100%);
+      clip-path:polygon(0 100%,0 45%,5% 45%,5% 18%,10% 18%,10% 38%,14% 38%,14% 9%,18% 9%,18% 44%,23% 44%,23% 20%,28% 20%,28% 60%,33% 60%,33% 25%,37% 25%,37% 52%,43% 52%,43% 8%,48% 8%,48% 34%,53% 34%,53% 15%,58% 15%,58% 50%,64% 50%,64% 22%,70% 22%,70% 58%,76% 58%,76% 18%,82% 18%,82% 42%,88% 42%,88% 14%,94% 14%,94% 47%,100% 47%,100% 100%);
+      opacity:.55;
+    }
+    .road{
+      position:absolute;
+      left:0; right:0; bottom:0; height:120px;
+      background:linear-gradient(180deg,#1a2637,#111a26);
+    }
+    .road::before{
+      content:"";
+      position:absolute; left:-20%; right:-20%; top:55px; height:8px;
+      background:repeating-linear-gradient(90deg, transparent 0 40px, #d6e3f7 40px 85px);
+      opacity:.85;
+      animation:roadMove 1.2s linear infinite;
+    }
+    @keyframes roadMove{
+      from{transform:translateX(0)}
+      to{transform:translateX(-125px)}
+    }
+
+    .ambulance{
+      position:absolute;
+      bottom:42px; left:28px;
+      width:240px; height:98px;
+      transition:all 1s ease;
+    }
+    .ambulance-body{
+      position:absolute; inset:0;
+      background:linear-gradient(135deg,#ffffff,#f1f5fb 70%);
+      border-radius:20px 26px 16px 16px;
+      box-shadow:0 20px 35px rgba(0,0,0,.28);
+      border:2px solid rgba(0,0,0,.05);
+    }
+    .ambulance-cabin{
+      position:absolute;
+      width:72px;height:64px;right:0;top:0;
+      background:linear-gradient(135deg,#ffffff,#f1f5fb);
+      border-radius:20px 26px 12px 0;
+      border-left:2px solid rgba(0,0,0,.05);
+    }
+    .cross{
+      position:absolute;
+      left:42px; top:26px;
+      width:38px;height:38px;
+    }
+    .cross::before,.cross::after{
+      content:"";position:absolute;background:var(--danger);border-radius:4px;
+    }
+    .cross::before{width:38px;height:12px;top:13px;left:0}
+    .cross::after{width:12px;height:38px;top:0;left:13px}
+    .stripe{
+      position:absolute;
+      left:0; right:0; top:58px; height:12px;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+    }
+    .lightbar{
+      position:absolute; left:122px; top:-10px;
+      width:54px;height:14px;border-radius:12px;
+      background:linear-gradient(90deg,#4db3ff 0 50%, #ff4d5a 50% 100%);
+      box-shadow:0 0 20px rgba(255,255,255,.2);
+      animation:siren .45s infinite steps(1);
+    }
+    @keyframes siren{
+      0%{box-shadow:-18px 0 26px rgba(77,179,255,.4), 18px 0 2px rgba(255,77,90,.05)}
+      50%{box-shadow:-18px 0 2px rgba(77,179,255,.05), 18px 0 26px rgba(255,77,90,.4)}
+      100%{box-shadow:-18px 0 26px rgba(77,179,255,.4), 18px 0 2px rgba(255,77,90,.05)}
+    }
+    .wheel{
+      position:absolute; bottom:-10px;
+      width:42px;height:42px;border-radius:50%;
+      background:#1a2533;border:6px solid #90a4bd;
+    }
+    .wheel.left{left:34px}
+    .wheel.right{right:34px}
+    .window{
+      position:absolute; right:12px; top:10px;
+      width:44px;height:24px;border-radius:10px;
+      background:linear-gradient(135deg,#9cd8ff,#d7f1ff);
+    }
+
+    .sim-controls{
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+    .control-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .sim-btn{
+      padding:12px 15px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+    .sim-btn:hover,.sim-btn.active{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      transform:translateY(-1px);
+    }
+    .status-box{
+      display:grid;
+      gap:14px;
+      padding:24px;
+      border-radius:24px;
+    }
+    .status-head{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+    }
+    .pill{
+      padding:8px 12px;border-radius:999px;
+      background:rgba(53,167,255,.14);
+      color:#dcedff;font-weight:700;font-size:.9rem;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .monitor{
+      border-radius:20px;
+      background:#08111d;
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ecg{
+      width:100%;
+      height:110px;
+      display:block;
+    }
+    .vitals{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+    .vital{
+      padding:14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .vital strong{display:block;font-size:1.2rem;margin-bottom:4px}
+    .vital span{color:var(--muted);font-size:.92rem}
+    .status-log{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      line-height:1.7;
+      min-height:128px;
+    }
+
+    /* CTA */
+    .cta{
+      padding:38px;
+      border-radius:28px;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:24px;
+      align-items:center;
+      background:
+        radial-gradient(circle at top right, rgba(0,212,255,.18), transparent 28%),
+        linear-gradient(135deg, rgba(53,167,255,.18), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+    }
+    .cta h3{
+      font-size:clamp(1.8rem,4vw,2.8rem);
+      line-height:1.08;
+      margin-bottom:14px;
+    }
+    .cta p{color:var(--muted);line-height:1.8}
+    .contact-list{
+      display:grid;gap:12px;
+    }
+    .contact-item{
+      padding:16px 18px;border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .contact-item b{display:block;margin-bottom:4px}
+    .contact-item span{color:var(--muted);line-height:1.6}
+
+    footer{
+      padding:28px 0 42px;
+      color:#9ab1cf;
+      font-size:.95rem;
+    }
+    .foot{
+      display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+      padding-top:26px;border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    /* reveal */
+    .reveal{
+      opacity:0;
+      transform:translateY(30px);
+      transition:all .75s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 1100px){
+      .hero-grid,
+      .video-wrap,
+      .sim-wrap,
+      .cta,
+      .cards-4,
+      .cards-3,
+      .cards-2{grid-template-columns:1fr 1fr}
+    }
+
+    @media (max-width: 860px){
+      .menu{display:none}
+      .hero{padding-top:120px}
+      .hero-grid,
+      .video-wrap,
+      .sim-wrap,
+      .cta,
+      .cards-4,
+      .cards-3,
+      .cards-2{grid-template-columns:1fr}
+      .hero-metrics,
+      .vitals{grid-template-columns:1fr}
+      .video-box iframe{min-height:260px}
+      .ambulance{transform:scale(.9); transform-origin:left bottom}
+      .container{width:min(var(--max), calc(100% - 26px))}
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo">⚕</div>
+        <div>
+          <div>ISU Stanford</div>
+          <small style="display:block;color:#c6d8f3;font-weight:600;">Emergencias Médicas</small>
+        </div>
+      </a>
+
+      <div class="menu">
+        <a href="#programa">Programa</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#campos">Campo laboral</a>
+        <a href="#video">Video</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#contacto" class="nav-cta">Solicitar información</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          Formación para actuar cuando cada segundo importa
+        </div>
+
+        <h1>Tecnología Superior Universitaria en <span style="background:linear-gradient(90deg,#fff,#8dd6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Emergencias Médicas</span></h1>
+
+        <p class="lead">
+          Una carrera orientada a la atención prehospitalaria, el rescate, la prevención, la respuesta ante urgencias y la toma de decisiones en escenarios críticos. Estudia en el Instituto Superior Universitario Stanford y prepárate para intervenir con criterio, humanidad y precisión.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contacto">Postula ahora</a>
+          <a class="btn btn-ghost" href="#video">Ver video oficial</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>4 semestres</strong>
+            <span>Formación presencial con integración de teoría y práctica.</span>
+          </div>
+          <div class="metric">
+            <strong>Tercer nivel</strong>
+            <span>Carrera superior incluida en la oferta académica del instituto.</span>
+          </div>
+          <div class="metric">
+            <strong>Prácticas</strong>
+            <span>El instituto destaca formación práctica y vinculación desde etapas tempranas.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="hero-card-inner">
+          <div class="hero-image">
+            <div class="floating-badge">
+              <b>Vocación + precisión</b>
+              <span>Respuesta prehospitalaria, soporte vital, rescate y gestión del riesgo en escenarios reales.</span>
+            </div>
+          </div>
+
+          <div class="hero-list">
+            <div>✔ Atención de urgencias, emergencias y desastres</div>
+            <div>✔ Intervención con enfoque humanístico, ético y legal</div>
+            <div>✔ Escenarios profesionales en ambulancias, hospitales, bomberos, Cruz Roja y ECU 911</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Atención prehospitalaria</span>
+      <span>•</span>
+      <span>Prevención de riesgos</span>
+      <span>•</span>
+      <span>Promoción de la salud</span>
+      <span>•</span>
+      <span>Rescate y traslado de pacientes</span>
+      <span>•</span>
+      <span>Urgencias y desastres</span>
+      <span>•</span>
+      <span>Ética, responsabilidad y evidencia</span>
+
+      <span>Atención prehospitalaria</span>
+      <span>•</span>
+      <span>Prevención de riesgos</span>
+      <span>•</span>
+      <span>Promoción de la salud</span>
+      <span>•</span>
+      <span>Rescate y traslado de pacientes</span>
+      <span>•</span>
+      <span>Urgencias y desastres</span>
+      <span>•</span>
+      <span>Ética, responsabilidad y evidencia</span>
+    </div>
+  </div>
+
+  <section id="programa">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Un programa diseñado para responder a la realidad</h2>
+          <p>
+            La carrera forma profesionales capaces de intervenir en urgencias, emergencias y desastres, integrando academia, investigación y vinculación con la sociedad, dentro de un entorno innovador y colaborativo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cards-3">
+        <article class="card glass reveal">
+          <div class="icon">🩺</div>
+          <h3>Formación profesional</h3>
+          <p>
+            El programa fortalece competencias para la valoración, rescate, atención y traslado del paciente en situaciones críticas, con criterio técnico y responsabilidad humana.
+          </p>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="icon">🚑</div>
+          <h3>Enfoque prehospitalario</h3>
+          <p>
+            La orientación central es la atención prehospitalaria y la respuesta organizada ante eventos urgentes, accidentes, emergencias y contextos de desastre.
+          </p>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="icon">📚</div>
+          <h3>Aprendizaje aplicado</h3>
+          <p>
+            Stanford destaca clases prácticas, laboratorios y prácticas desde los primeros ciclos, además de convenios con instituciones públicas y privadas del área de salud.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="perfil">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Perfil de ingreso y perfil profesional</h2>
+          <p>
+            El sitio oficial señala que quien aspire a esta carrera debe tener vocación, capacidad de expresión, observación, iniciativa, creatividad, solidaridad, disciplina y disposición para aprender y trabajar en equipo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cards-2">
+        <div class="card glass reveal">
+          <div class="icon">🎯</div>
+          <h3>Perfil de ingreso</h3>
+          <ul>
+            <li>Bases lingüísticas para expresarse y comprender lenguaje oral y escrito.</li>
+            <li>Sentido de observación, iniciativa y creatividad.</li>
+            <li>Solidaridad y facilidad para el trabajo en equipo.</li>
+            <li>Disciplina, orden y limpieza en el ejercicio de sus actividades.</li>
+            <li>Disposición para el aprendizaje y una actitud tolerante y motivadora.</li>
+          </ul>
+        </div>
+
+        <div class="card glass reveal">
+          <div class="icon">🏥</div>
+          <h3>Perfil profesional</h3>
+          <p>
+            Al culminar la carrera, el tecnólogo podrá ejecutar acciones de prevención de riesgos, promoción de la salud, rescate y atención al paciente en emergencias, urgencias y desastres naturales o antrópicos, en ámbitos asistenciales, administrativos y de atención primaria en salud.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campos">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Campo laboral y escenarios de actuación</h2>
+          <p>
+            El Instituto Stanford publica que sus egresados pueden desempeñarse en instituciones públicas y privadas, incluyendo áreas prehospitalarias y de emergencias del MSP, IESS, ISSFA, ISSPOL, hospitales, clínicas, servicios de ambulancia, cuerpo de bomberos, Cruz Roja y sistemas integrales de seguridad como ECU 911.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cards-4">
+        <article class="card glass reveal">
+          <div class="icon">👨‍⚕️</div>
+          <h3>Profesional / Paramédico</h3>
+          <p>Intervención directa en la atención y estabilización del paciente.</p>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="icon">🔥</div>
+          <h3>Bombero / Paramédico</h3>
+          <p>Apoyo en rescate, atención inicial y respuesta coordinada ante siniestros.</p>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="icon">📡</div>
+          <h3>Comunicaciones y coordinación</h3>
+          <p>Participación en departamentos de emergencias médicas y desastres.</p>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="icon">⚠️</div>
+          <h3>Gestión del riesgo</h3>
+          <p>Prevención, seguridad laboral, salud ocupacional y asesoría técnica.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Ruta académica del estudiante</h2>
+          <p>
+            Esta sección resume la experiencia formativa de forma visual y promocional para tu landing page.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="step">
+          <h4>1. Ingreso y vocación</h4>
+          <p>El estudiante inicia con una fuerte orientación al servicio, observación, disciplina y trabajo en equipo.</p>
+        </div>
+        <div class="step">
+          <h4>2. Formación teórica y práctica</h4>
+          <p>Se integran contenidos académicos con prácticas, laboratorios y actividades aplicadas.</p>
+        </div>
+        <div class="step">
+          <h4>3. Simulación y respuesta</h4>
+          <p>Se fortalece la toma de decisiones frente a urgencias, emergencias y escenarios de desastre.</p>
+        </div>
+        <div class="step">
+          <h4>4. Vinculación y futuro profesional</h4>
+          <p>La carrera se articula con investigación, sociedad y escenarios reales del sistema de salud y emergencias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Video de la carrera</h2>
+          <p>
+            Aquí reemplacé el video dañado por un video de YouTube asociado al propio Instituto Superior Universitario Stanford sobre Emergencias Médicas.
+          </p>
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <div class="video-box reveal">
+          <iframe
+            src="https://www.youtube.com/embed/LdE8RStBqwc"
+            title="Emergencias Médicas - Instituto Superior Universitario Stanford"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <aside class="video-side glass reveal">
+          <h3 style="font-size:1.45rem;margin-bottom:12px;">¿Qué transmite este bloque?</h3>
+          <p style="color:var(--muted);line-height:1.8;">
+            Esta sección funciona como prueba social y emocional: presenta la carrera en formato audiovisual, mejora la permanencia del visitante en la página y hace que el sitio se sienta más institucional y más confiable.
+          </p>
+          <ul>
+            <li>Mejora la conversión porque muestra la experiencia de la carrera de forma inmediata.</li>
+            <li>Refuerza la identidad visual del instituto y la credibilidad del programa.</li>
+            <li>Da dinamismo a la landing page sin depender de enlaces rotos.</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=LdE8RStBqwc" target="_blank" class="btn btn-primary">Ver video en YouTube</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Simulador interactivo de ambulancia</h2>
+          <p>
+            Este módulo no es información oficial del instituto; es un recurso visual y promocional para hacer la página más llamativa, moderna e interactiva.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-wrap">
+        <div class="ambulance-panel glass reveal">
+          <div class="ambulance-scene" id="scene">
+            <div class="city"></div>
+            <div class="road"></div>
+
+            <div class="ambulance" id="ambulance">
+              <div class="ambulance-body"></div>
+              <div class="ambulance-cabin"></div>
+              <div class="lightbar"></div>
+              <div class="cross"></div>
+              <div class="stripe"></div>
+              <div class="window"></div>
+              <div class="wheel left"></div>
+              <div class="wheel right"></div>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-row">
+              <button class="sim-btn active" data-mode="dispatch">Despacho</button>
+              <button class="sim-btn" data-mode="route">En ruta</button>
+              <button class="sim-btn" data-mode="scene">En escena</button>
+              <button class="sim-btn" data-mode="transfer">Traslado</button>
+              <button class="sim-btn" data-mode="hospital">Hospital</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-box glass reveal">
+          <div class="status-head">
+            <h3 style="font-size:1.4rem;">Panel clínico y operativo</h3>
+            <span class="pill" id="modeTag">Despacho activo</span>
+          </div>
+
+          <div class="monitor">
+            <svg class="ecg" viewBox="0 0 800 120" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ecgGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00d4ff"/>
+                  <stop offset="100%" stop-color="#35d07f"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="120" fill="#08111d"/>
+              <g opacity=".12" stroke="#8cb4df">
+                <path d="M0 20 H800M0 40 H800M0 60 H800M0 80 H800M0 100 H800"/>
+                <path d="M80 0 V120M160 0 V120M240 0 V120M320 0 V120M400 0 V120M480 0 V120M560 0 V120M640 0 V120M720 0 V120"/>
+              </g>
+              <path id="ecgPath" d="M0,70 L80,70 L100,70 L120,65 L140,78 L160,18 L180,100 L200,70 L260,70 L280,70 L300,66 L320,76 L340,20 L360,100 L380,70 L440,70 L460,70 L480,64 L500,79 L520,19 L540,100 L560,70 L620,70 L640,70 L660,65 L680,78 L700,20 L720,100 L740,70 L800,70" fill="none" stroke="url(#ecgGlow)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+
+            <div class="vitals">
+              <div class="vital">
+                <strong id="hr">88 bpm</strong>
+                <span>Frecuencia cardiaca</span>
+              </div>
+              <div class="vital">
+                <strong id="spo2">98%</strong>
+                <span>Saturación O₂</span>
+              </div>
+              <div class="vital">
+                <strong id="bp">118/76</strong>
+                <span>Presión arterial</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-log" id="statusText">
+            Unidad activada. Preparación del equipo, validación de ruta, comunicación inicial y alistamiento para salida inmediata.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="cta reveal">
+        <div>
+          <h3>Convierte tu vocación en una carrera que salva vidas</h3>
+          <p>
+            El instituto publica como contacto general <b>info@stanford.edu.ec</b>, teléfonos <b>032947328 / 032967646</b> y celulares <b>0999383827 / 0998326909</b>, además de sedes en Riobamba y Ambato. Usa esta sección como llamada final a la acción.
+          </p>
+
+          <div class="hero-actions" style="margin-top:22px;">
+            <a class="btn btn-primary" href="mailto:info@stanford.edu.ec">Escribir al correo</a>
+            <a class="btn btn-ghost" href="https://stanford.edu.ec/" target="_blank">Ir al sitio oficial</a>
+          </div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <b>Sede Riobamba</b>
+            <span>Espejo 17-19 y Colombia</span>
+          </div>
+          <div class="contact-item">
+            <b>Sede Ambato</b>
+            <span>Cevallos 1516, Edificio Asociación de Empleados</span>
+          </div>
+          <div class="contact-item">
+            <b>Contacto</b>
+            <span>032947328 / 032967646<br>0999383827 / 0998326909<br>info@stanford.edu.ec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>Landing page conceptual para la carrera de Emergencias Médicas — diseño promocional premium.</div>
+      <div>Instituto Superior Universitario Stanford</div>
+    </div>
+  </footer>
+
+  <script>
+    // navbar scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    // reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, {threshold: .14});
+    reveals.forEach(el=>obs.observe(el));
+
+    // simulator
+    const buttons = document.querySelectorAll('.sim-btn');
+    const ambulance = document.getElementById('ambulance');
+    const modeTag = document.getElementById('modeTag');
+    const statusText = document.getElementById('statusText');
+    const hr = document.getElementById('hr');
+    const spo2 = document.getElementById('spo2');
+    const bp = document.getElementById('bp');
+
+    const states = {
+      dispatch: {
+        tag: 'Despacho activo',
+        left: '28px',
+        text: 'Unidad activada. Preparación del equipo, validación de ruta, comunicación inicial y alistamiento para salida inmediata.',
+        hr: '88 bpm',
+        spo2: '98%',
+        bp: '118/76'
+      },
+      route: {
+        tag: 'En ruta a la emergencia',
+        left: '280px',
+        text: 'La ambulancia se desplaza con prioridad operativa. Monitoreo continuo, coordinación por radio y estimación de tiempo de llegada.',
+        hr: '96 bpm',
+        spo2: '97%',
+        bp: '122/80'
+      },
+      scene: {
+        tag: 'Atención en escena',
+        left: '430px',
+        text: 'Valoración primaria, aseguramiento del entorno, toma de signos vitales, estabilización inicial y preparación para movilización segura.',
+        hr: '110 bpm',
+        spo2: '94%',
+        bp: '108/70'
+      },
+      transfer: {
+        tag: 'Traslado del paciente',
+        left: '560px',
+        text: 'Paciente estabilizado para el traslado. Reevaluación continua, soporte durante la movilización y entrega de información clínica relevante.',
+        hr: '102 bpm',
+        spo2: '96%',
+        bp: '114/74'
+      },
+      hospital: {
+        tag: 'Arribo al hospital',
+        left: '690px',
+        text: 'Ingreso al destino asistencial. Se realiza transferencia organizada del paciente y reporte del caso al personal receptor.',
+        hr: '92 bpm',
+        spo2: '98%',
+        bp: '120/78'
+      }
+    };
+
+    buttons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        buttons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const mode = btn.dataset.mode;
+        const state = states[mode];
+
+        ambulance.style.left = state.left;
+        modeTag.textContent = state.tag;
+        statusText.textContent = state.text;
+        hr.textContent = state.hr;
+        spo2.textContent = state.spo2;
+        bp.textContent = state.bp;
+      });
+    });
+  </script>
+</body>
+</html>
